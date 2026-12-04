@@ -19,6 +19,11 @@ overrides:
   source-map-js: ^1.2.2 # GHSA-68fv-2mgg-jv7q
   zod: ^4.6.6 # GHSA-mrhx-c7xc-m3w5
   basic-ftp: ^6.2.4 # GHSA-c475-qrg2-pj4r, GHSA-r4jh-29pc-gfqr, GHSA-5pm8-86m8-9m6r (dev-only, via @lhci/cli)
+  # Scoped to the affected major so older majors (glob@7/minimatch@3 via
+  # rimraf) keep their own ranges. All dev-only, via @lhci/cli -> lighthouse.
+  minimatch@11: ^11.0.8 # GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75
+  glob@14: ^14.0.6 # GHSA-qxr8-q827-836c
+  ws@8: ^8.23.0 # GHSA-37g9-w4hg-h9qr
   # Compatibility pin, not a security floor: @astrojs/check resolves
   # @emnapi/runtime to 2.0.0-beta.x while @emnapi/core stays on 1.x, and the
   # mismatch crashes `astro check` ("this.bridge.setLastError is not a
