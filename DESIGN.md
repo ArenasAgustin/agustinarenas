@@ -176,6 +176,10 @@ Botones de texto con prefijo `/` que destacan las skills de una categoría. Clic
 | **Skill destacada** (`.is-active`) | `var(--accent)` (modo claro: `var(--accent2)`) |
 | **Skill atenuada** (`.is-dimmed`) | `opacity: 0.3` |
 
+### Imágenes de Proyectos
+
+Con hover, la imagen aparece en la vista previa flotante (`#proj-preview`). En dispositivos sin hover (`@media (hover: none)`), los proyectos con `inlineImage: true` la muestran dentro de la fila (`.proj-image`): `16 / 9`, ancho máximo `30rem`, borde `var(--border2)`, radio `0.5rem`.
+
 ### Focus States
 
 | Propiedad      | Valor                     |
