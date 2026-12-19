@@ -34,7 +34,7 @@ const t = useTranslations(lang);
             <div class="contact-label">{t("common.email")}</div>
             <div class="contact-val">{CONTACT_INFO.email}</div>
           </div>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--dim)" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="contact-arrow" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
@@ -56,7 +56,7 @@ const t = useTranslations(lang);
             <div class="contact-label">LinkedIn</div>
             <div class="contact-val">{CONTACT_INFO.linkedin.replace('https://www.', '').replace(/\/$/, '')}</div>
           </div>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--dim)" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="contact-arrow" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
@@ -78,7 +78,7 @@ const t = useTranslations(lang);
             <div class="contact-label">GitHub</div>
             <div class="contact-val">{CONTACT_INFO.github.replace('https://', '')}</div>
           </div>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--dim)" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="contact-arrow" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
@@ -89,6 +89,7 @@ const t = useTranslations(lang);
 </section>
 
 <style>
+  .contact-arrow { color: var(--dim); }
   #contact-section {
     border-top: 1px solid var(--border);
   }

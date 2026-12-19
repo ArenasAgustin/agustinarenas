@@ -184,3 +184,12 @@ const worksActives: string[] = [
 ];
 
 export const works = allWorks.filter((work) => worksActives.includes(work.id));
+
+const FIRST_DEV_JOB_START = { year: 2022, month: 2 };
+
+/** Full years since the first developer job, computed at build time. */
+export const yearsOfExperience = (() => {
+  const now = new Date();
+  const years = now.getFullYear() - FIRST_DEV_JOB_START.year;
+  return now.getMonth() + 1 < FIRST_DEV_JOB_START.month ? years - 1 : years;
+})();

@@ -1,4 +1,5 @@
 ---
+import { yearsOfExperience } from '@/constants/works';
 import { getLocale, useTranslations } from '@/i18n/utils';
 
 const lang = getLocale(Astro.currentLocale, Astro.url);
@@ -25,7 +26,7 @@ const t = useTranslations(lang);
         </div>
         <div class="stat-cell">
           <dt class="stat-label">{t("about.statYears")}</dt>
-          <dd class="stat-num">3+</dd>
+          <dd class="stat-num">{yearsOfExperience}+</dd>
         </div>
         <div class="stat-cell">
           <dt class="stat-label">{t("about.statLocation")}</dt>

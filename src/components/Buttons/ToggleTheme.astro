@@ -15,7 +15,7 @@ const t = useTranslations(getLocale(Astro.currentLocale, Astro.url));
   <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
   </svg>
-  <svg id="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none" aria-hidden="true">
+  <svg id="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
     <circle cx="12" cy="12" r="5"></circle>
     <line x1="12" y1="1" x2="12" y2="3"></line>
     <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -29,6 +29,9 @@ const t = useTranslations(getLocale(Astro.currentLocale, Astro.url));
 </button>
 
 <style>
+  #icon-sun,
+  :global([data-theme="light"]) #icon-moon { display: none; }
+  :global([data-theme="light"]) #icon-sun { display: block; }
   .theme-toggle {
     width: 48px;
     height: 48px;
@@ -48,14 +51,10 @@ const t = useTranslations(getLocale(Astro.currentLocale, Astro.url));
 <script>
   function initTheme(signal: AbortSignal) {
     const btn = document.getElementById('theme-toggle') as HTMLButtonElement | null;
-    const moon = document.getElementById('icon-moon') as SVGSVGElement | null;
-    const sun = document.getElementById('icon-sun') as SVGSVGElement | null;
-    if (!btn || !moon || !sun) return;
+    if (!btn) return;
 
     function update() {
       const isLight = document.documentElement.dataset.theme === 'light';
-      if (moon) moon.style.display = isLight ? 'none' : '';
-      if (sun) sun.style.display = isLight ? '' : 'none';
       if (btn) {
         const label = isLight ? btn.dataset.labelDark : btn.dataset.labelLight;
         if (label) btn.setAttribute('aria-label', label);

@@ -76,7 +76,7 @@ const en = {
   "about.focus": "performance, maintainability, and user experience",
   "about.end": ".",
   "about.statFocus": "Full-Stack focus",
-  "about.statYears": "Years coding",
+  "about.statYears": "Years of experience",
   "about.statLocation": "Based in Córdoba",
   "about.statTech": "Technologies",
 
@@ -115,7 +115,7 @@ const en = {
   "privacy.description":
     "Privacy policy for agustinarenas.vercel.app - Learn how your data is handled.",
   "privacy.heading": "Privacy Policy",
-  "privacy.lastUpdated": "Last updated: June 2026",
+  "privacy.lastUpdated": "Last updated: December 2026",
 
   // CV
   "cv.title": "Agustín Arenas — Curriculum Vitae",
@@ -130,7 +130,7 @@ const en = {
   "cv.groupDatabases": "Databases",
   "cv.groupTools": "Tools",
   "cv.summary":
-    "Full-Stack Developer with 3+ years of professional experience building and maintaining scalable web products. Focused on performance, clean code, and pragmatic solutions from frontend to backend. Experienced across the full stack: React, Next.js, Node.js, PHP/Laravel, and relational/non-relational databases.",
+    "Full-Stack Developer with {years}+ years of professional experience building and maintaining scalable web products. Focused on performance, clean code, and pragmatic solutions from frontend to backend. Experienced across the full stack: React, Next.js, Node.js, PHP/Laravel, and relational/non-relational databases.",
 } as const;
 
 export type UIKey = keyof typeof en;
@@ -206,7 +206,7 @@ const es: Record<UIKey, string> = {
   "about.focus": "el rendimiento, la mantenibilidad y la experiencia de usuario",
   "about.end": ".",
   "about.statFocus": "Enfoque Full-Stack",
-  "about.statYears": "Años programando",
+  "about.statYears": "Años de experiencia",
   "about.statLocation": "Con base en Córdoba",
   "about.statTech": "Tecnologías",
 
@@ -245,7 +245,7 @@ const es: Record<UIKey, string> = {
   "privacy.description":
     "Política de privacidad de agustinarenas.vercel.app: cómo se manejan los datos de los visitantes.",
   "privacy.heading": "Política de privacidad",
-  "privacy.lastUpdated": "Última actualización: junio de 2026",
+  "privacy.lastUpdated": "Última actualización: diciembre de 2026",
 
   // CV
   "cv.title": "Agustín Arenas — Currículum Vitae",
@@ -260,7 +260,7 @@ const es: Record<UIKey, string> = {
   "cv.groupDatabases": "Bases de datos",
   "cv.groupTools": "Herramientas",
   "cv.summary":
-    "Desarrollador Full-Stack con más de 3 años de experiencia profesional creando y manteniendo productos web escalables. Enfocado en el rendimiento, el código limpio y las soluciones pragmáticas del frontend al backend. Experiencia en todo el stack: React, Next.js, Node.js, PHP/Laravel y bases de datos relacionales y no relacionales.",
+    "Desarrollador Full-Stack con más de {years} años de experiencia profesional creando y manteniendo productos web escalables. Enfocado en el rendimiento, el código limpio y las soluciones pragmáticas del frontend al backend. Experiencia en todo el stack: React, Next.js, Node.js, PHP/Laravel y bases de datos relacionales y no relacionales.",
 };
 
 export const ui: Record<Locale, Record<UIKey, string>> = { en, es };

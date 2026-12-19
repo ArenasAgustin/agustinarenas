@@ -70,7 +70,8 @@ El **Portfolio Personal** está diseñado para transmitir **profesionalismo, min
 | **Text Primary**       | `#e8e6f0`                     | Texto principal en interfaces.                                                         |
 | **Text Secondary**     | `rgba(232,230,240,0.72)`      | Texto secundario (descripciones, captions, placeholders).                            |
 | **Accent**             | `#7c5cbf`                     | Elementos interactivos (botones, enlaces, iconos destacados, focus states).           |
-| **Accent Secondary**   | `#5e3fa3`                     | Variantes oscuras del acento (ej: hover en botones).                                  |
+| **Accent Secondary**   | `#5e3fa3`                     | Fondo de botones sólidos con texto blanco (`--accent` no alcanza 4.5:1).              |
+| **Accent Hover**       | `color-mix(in srgb, var(--accent2) 85%, black)` | Hover de botones sólidos (`--accent-hover`).                        |
 | **Border**             | `rgba(120,100,220,0.12)`      | Bordes sutiles (cards, inputs, separadores).                                          |
 | **Border Secondary**   | `rgba(120,100,220,0.22)`      | Bordes más pronunciados (ej: líneas de sección).                                      |
 | **Background Secondary** | `#0f0f1a` (oscuro), `#eeecf8` (claro) | Fondo secundario para elementos elevados.                                            |
@@ -94,6 +95,7 @@ El **Portfolio Personal** está diseñado para transmitir **profesionalismo, min
 
 ### Reglas de Uso
 
+- **Carga**: Fuentes variables autoalojadas en `src/assets/fonts/` y declaradas en `src/styles/fonts.css`. No usar CDN externos: la CSP solo permite `'self'`.
 - **Headings**: Usar para títulos de secciones. Evitar más de 3 niveles de jerarquía. Usar `clamp()` para responsividad.
 - **Body**: Texto principal en párrafos. Mantener alineación izquierda (nunca justificado).
 - **Caption**: Usar para números de sección, metadatos o código. La fuente mono (`JetBrains Mono`) aporta precisión técnica.
@@ -129,7 +131,7 @@ El **Portfolio Personal** está diseñado para transmitir **profesionalismo, min
 
 | Variante       | Color de Fondo | Color de Texto | Border               | Estados (Hover, Active, Focus)                     |
 |---------------|-----------------|-----------------|------------------------|----------------------------------------------------|
-| **Primary**   | `var(--accent)` | `#ffffff`            | `none`                   | Hover: `var(--accent2)`, Focus: `2px solid var(--accent)` |
+| **Primary**   | `var(--accent2)` | `#ffffff`            | `none`                   | Hover: `var(--accent-hover)`, Focus: `2px solid var(--accent)` |
 | **Secondary** | `transparent`   | `var(--accent)`       | `1px solid var(--accent)` | Hover: `var(--surface)`, Focus: `2px solid var(--accent)` |
 | **Error**      | `#ef4444`       | `#ffffff`            | `none`                   | Hover: `#dc2626`, Focus: `2px solid #ef4444`       |
 | **Success**    | `#10b981`       | `#ffffff`            | `none`                   | Hover: `#059669`, Focus: `2px solid #10b981`       |

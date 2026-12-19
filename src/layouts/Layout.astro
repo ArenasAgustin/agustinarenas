@@ -1,4 +1,6 @@
 ---
+import monoFont from '@/assets/fonts/jetbrains-mono-latin.woff2?url';
+import sansFont from '@/assets/fonts/space-grotesk-latin.woff2?url';
 import Nav from "@/components/Nav.astro";
 import Footer from "@/components/Footer.astro";
 import { ClientRouter } from "astro:transitions";
@@ -119,29 +121,8 @@ const baseSchema = {
   } catch (e) { console.warn('[theme] Failed to read theme preference:', e); }
 })();</script>
 
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      integrity="sha384-bZDMSjDeddChvQlX2wHcxdZrpNxo39rnBPQpe/jP4iuFgiKzONOGQfRKX+fSENr2"
-      crossorigin="anonymous"
-      onload="this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <link rel="preload" as="font" type="font/woff2" href={sansFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={monoFont} crossorigin />
 
     <title>{title}</title>
     <meta name="author" content="Agustín Arenas" />
@@ -173,8 +154,6 @@ const baseSchema = {
     <meta name="robots" content={robots} />
     <meta name="googlebot" content={robots} />
     <meta name="bingbot" content={robots} />
-
-    <link rel="preload" as="image" href="/img/meta-home.webp" fetchpriority="high" />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
