@@ -1,5 +1,5 @@
 ---
-import { getImage } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 
 import { projects } from "../../constants/projects";
 import { getLocale, localize, useTranslations } from "@/i18n/utils";
@@ -34,6 +34,18 @@ for (const project of projects) {
             data-preview-src={previewSrcs[project.id] ?? ""}
             data-preview-name={project.name}
           >
+            {project.image && project.inlineImage && (
+              <Image
+                class="proj-image"
+                src={project.image}
+                alt={t("projects.previewOf", { name: project.name })}
+                width={500}
+                widths={[500, 1000]}
+                sizes="(max-width: 520px) 100vw, 30rem"
+                format="webp"
+                loading="lazy"
+              />
+            )}
             <div class="proj-num">{String(index + 1).padStart(2, "0")}</div>
             <div class="proj-info">
               <div class="proj-name">{project.name}</div>
@@ -177,6 +189,26 @@ for (const project of projects) {
   }
   .project-row:hover {
     border-color: transparent;
+  }
+  .proj-image {
+    display: none;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--border2);
+    border-radius: 0.5rem;
+  }
+  /* Without hover the floating preview is unreachable, so show the image inline. */
+  @media (hover: none) {
+    .proj-image {
+      display: block;
+    }
+    #proj-preview {
+      display: none;
+    }
   }
   .proj-num {
     font-family: var(--mono);

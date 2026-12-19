@@ -56,8 +56,8 @@ const en = {
 
   // Hero
   "hero.label": "Full-Stack Developer · Córdoba, ARG",
-  "hero.subtitleBefore": "Building web products — ",
-  "hero.subtitleStrong": "from database to deploy",
+  "hero.subtitleBefore": "I build and maintain web products with ",
+  "hero.subtitleStrong": "React, TypeScript and Laravel",
   "hero.subtitleAfter": ".",
   "hero.subtitleLine2": "Currently at Dequo.",
   "hero.downloadCv": "Download CV",
@@ -186,8 +186,8 @@ const es: Record<UIKey, string> = {
 
   // Hero
   "hero.label": "Desarrollador Full-Stack · Córdoba, ARG",
-  "hero.subtitleBefore": "Construyo productos web — ",
-  "hero.subtitleStrong": "de la base de datos al deploy",
+  "hero.subtitleBefore": "Creo y mantengo productos web con ",
+  "hero.subtitleStrong": "React, TypeScript y Laravel",
   "hero.subtitleAfter": ".",
   "hero.subtitleLine2": "Actualmente en Dequo.",
   "hero.downloadCv": "Descargar CV",

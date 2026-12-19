@@ -38,6 +38,8 @@ export interface Project {
   deployedUrl?: string;
   featured?: boolean;
   image?: ImageMetadata;
+  /** Show the image inside the row on devices without hover. */
+  inlineImage?: boolean;
 }
 
 const allProjects: Project[] = [
@@ -53,6 +55,7 @@ const allProjects: Project[] = [
     deployedUrl: "https://arenas-webtools.vercel.app/",
     featured: true,
     image: webtoolsImg,
+    inlineImage: true,
   },
   {
     id: "brain_games_es",
@@ -66,6 +69,7 @@ const allProjects: Project[] = [
     deployedUrl: "https://brain-games.vercel.app/",
     featured: true,
     image: brainGamesImg,
+    inlineImage: true,
   },
   {
     id: "wave_music",
@@ -91,6 +95,7 @@ const allProjects: Project[] = [
     deployedUrl: "https://arenasagustin.github.io/benchmarck/",
     featured: true,
     image: jsBenchmarkImg,
+    inlineImage: true,
   },
   {
     id: "url_shortener",
@@ -103,6 +108,7 @@ const allProjects: Project[] = [
     repositoryUrl: "https://github.com/ArenasAgustin/url-shortener",
     featured: true,
     image: urlShortenerImg,
+    inlineImage: true,
   },
   {
     id: "cinema",
