@@ -13,6 +13,10 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  build: {
+    // The CSP in vercel.json blocks inline <style> elements.
+    inlineStylesheets: "never",
+  },
   vite: {
     plugins: [tailwindcss()],
   },

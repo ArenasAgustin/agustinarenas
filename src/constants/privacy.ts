@@ -80,18 +80,6 @@ export const privacySections: readonly PolicySection[] = [
           external: true,
         },
       },
-      {
-        strong: "Google Fonts",
-        text: {
-          en: "— Font delivery. Fonts are loaded from Google's servers.",
-          es: "— Entrega de fuentes. Las fuentes se cargan desde los servidores de Google.",
-        },
-        link: {
-          href: "https://policies.google.com/privacy",
-          label: { en: "Google Privacy Policy", es: "Política de privacidad de Google" },
-          external: true,
-        },
-      },
     ],
   },
   {

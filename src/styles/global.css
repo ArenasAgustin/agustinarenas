@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 /* ── DESIGN TOKENS ── */
 :root {
@@ -9,6 +10,7 @@
   --border2:    rgba(120,100,220,0.22);
   --accent:     #7c5cbf;
   --accent2:    #5e3fa3;
+  --accent-hover: color-mix(in srgb, var(--accent2) 85%, black);
   --dim:        rgba(255,255,255,0.35);
   --fg:         #e8e6f0;
   --fg2:        rgba(232,230,240,0.72);
@@ -96,12 +98,12 @@ main:focus:not(:focus-visible) { outline: none; }
 }
 
 .button-primary {
-  background: var(--accent);
+  background: var(--accent2);
   color: white;
 }
 
 .button-primary:hover {
-  background: var(--accent2);
+  background: var(--accent-hover);
 }
 
 .button-secondary {
@@ -345,6 +347,6 @@ main:focus:not(:focus-visible) { outline: none; }
   transition: background 0.2s, color 0.2s;
 }
 .not-found .btn:hover {
-  background: var(--accent);
+  background: var(--accent2);
   color: #fff;
 }

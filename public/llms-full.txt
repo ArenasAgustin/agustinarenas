@@ -1,6 +1,6 @@
 # Agustín Arenas — Full-Stack Developer
 
-Last-Updated: 2026-06-08
+Last-Updated: 2026-12-19
 Canonical: https://agustinarenas.vercel.app/
 Language: en
 Type: Personal portfolio
@@ -12,7 +12,7 @@ Type: Personal portfolio
 I'm a Full-Stack Developer focused on solving real product problems with clean, scalable web solutions. Based in Argentina (Córdoba), I work across frontend and backend development with a strong focus on performance, maintainability, and user experience.
 
 - **Role**: Full-Stack Developer
-- **Experience**: 3+ years coding
+- **Experience**: professional developer since February 2022
 - **Focus Areas**: Performance, maintainability, user experience
 - **Location**: Córdoba, Argentina
 

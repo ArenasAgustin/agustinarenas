@@ -1,5 +1,8 @@
 ---
-import { works } from '@/constants/works';
+import '@/styles/fonts.css';
+import monoFont from '@/assets/fonts/jetbrains-mono-latin.woff2?url';
+import sansFont from '@/assets/fonts/space-grotesk-latin.woff2?url';
+import { works, yearsOfExperience } from '@/constants/works';
 import { educations } from '@/constants/educations';
 import { CONTACT_INFO } from '@/constants/contact';
 import { htmlLang } from '@/i18n/config';
@@ -25,12 +28,8 @@ const skillGroups = [
     <meta name="viewport" content="width=device-width" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{t("cv.title")}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="font" type="font/woff2" href={sansFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={monoFont} crossorigin />
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -505,7 +504,7 @@ const skillGroups = [
         <!-- ── MAIN ── -->
         <main class="cv-main">
 
-          <p class="cv-summary">{t("cv.summary")}</p>
+          <p class="cv-summary">{t("cv.summary", { years: yearsOfExperience })}</p>
 
           <section>
             <h2 class="section-label">{t("cv.experience")}</h2>
