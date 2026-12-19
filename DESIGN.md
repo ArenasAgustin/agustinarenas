@@ -162,6 +162,18 @@ El **Portfolio Personal** está diseñado para transmitir **profesionalismo, min
 | **Gap**       | `1rem`                    |
 | **Margin Bottom** | `3rem`               |
 
+### Filtros de Skills (`.skills-filter`)
+
+Botones de texto con prefijo `/` que destacan las skills de una categoría. Click fija la categoría; hover y foco de teclado la previsualizan.
+
+| Propiedad      | Valor                     |
+|---------------|---------------------------|
+| **Tipografía**| `var(--mono)`, `0.875rem` |
+| **Color**     | `var(--fg2)`, Hover: `var(--fg)`, Active: `var(--accent)` |
+| **Seleccionado** (`aria-pressed="true"`) | `var(--accent)` (modo claro: `var(--accent2)`), `600`, subrayado de `2px` |
+| **Skill destacada** (`.is-active`) | `var(--accent)` (modo claro: `var(--accent2)`) |
+| **Skill atenuada** (`.is-dimmed`) | `opacity: 0.3` |
+
 ### Focus States
 
 | Propiedad      | Valor                     |
