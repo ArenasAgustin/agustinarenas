@@ -54,12 +54,6 @@ I'm a programmer and web developer with problem-solving skills, imaginative, and
 - **Technologies Used**: Javascript, CSS, React, Node.js; MongoDB.
 - [**Repo.**](https://github.com/ArenasAgustin/Repo-para-PG)
 
-### Blackparadox Portfolio
-
-- **Description:** Project made from a course on Udemy to improve technologies like HTML, Scss, JQuery, Ajax and learn a little about Php and Prepros.
-- **Technologies Used**: Php, HTML, Sass, Javascript.
-- [**Repo.**](https://github.com/ArenasAgustin/blackparadox)
-
 ## Skills
 
 - **Languages:** JavaScript, TypeScript, Php, HTML, CSS.
