@@ -84,22 +84,11 @@ Collaborative music platform with agile teamwork.
 Tech: JavaScript, CSS, React, Node.js, MongoDB
 GitHub: https://github.com/ArenasAgustin/Repo-para-PG
 
-### Blackparadox Portfolio
-Portfolio project for HTML, Sass, jQuery, Ajax, PHP practice.
-Tech: PHP, HTML, Sass, JavaScript
-GitHub: https://github.com/ArenasAgustin/blackparadox
-
 ### JS Benchmark Tool
 Performance comparison tool for JavaScript code snippets.
 Tech: JavaScript, HTML, CSS
 URL: https://arenasagustin.github.io/benchmarck/
 GitHub: https://github.com/ArenasAgustin/benchmarck
-
-### Morse Decoder
-Web application for Morse code translation.
-Tech: JavaScript, React, Tailwind CSS
-URL: https://morsetranslator.vercel.app/
-GitHub: https://github.com/ArenasAgustin/morse
 
 ### Url Shortener
 URL shortener with TypeScript, React, Next.js, PostgreSQL, Prisma.

@@ -25,9 +25,7 @@ import {
 import webtoolsImg      from '../assets/webtools.webp';
 import brainGamesImg    from '../assets/brain_games_es.webp';
 import waveMusicImg     from '../assets/wave_music.webp';
-import blackparadoxImg  from '../assets/blackparadox.webp';
 import jsBenchmarkImg   from '../assets/js_benchmark.webp';
-import morseDecoderImg  from '../assets/morse_decoder.webp';
 import urlShortenerImg  from '../assets/url_shortener.webp';
 import cinemaImg        from '../assets/cinema.webp';
 
@@ -82,18 +80,6 @@ const allProjects: Project[] = [
     image: waveMusicImg,
   },
   {
-    id: "blackparadox",
-    name: "Blackparadox Portfolio",
-    description: {
-      en: "Portfolio project built to strengthen practical skills in HTML, Sass, jQuery, Ajax, and PHP tooling.",
-      es: "Proyecto de portafolio creado para afianzar habilidades prácticas en HTML, Sass, jQuery, Ajax y herramientas de PHP.",
-    },
-    technologies: [PHP, HTML, SASS, JAVASCRIPT],
-    repositoryUrl: "https://github.com/ArenasAgustin/blackparadox",
-    featured: true,
-    image: blackparadoxImg,
-  },
-  {
     id: "js_benchmark",
     name: "JS Benchmark Tool",
     description: {
@@ -105,19 +91,6 @@ const allProjects: Project[] = [
     deployedUrl: "https://arenasagustin.github.io/benchmarck/",
     featured: true,
     image: jsBenchmarkImg,
-  },
-  {
-    id: "morse_decoder",
-    name: "Morse Decoder",
-    description: {
-      en: "Web application that translates and decodes Morse code messages through a simple and responsive interface.",
-      es: "Aplicación web que traduce y decodifica mensajes en código Morse mediante una interfaz simple y adaptable.",
-    },
-    technologies: [JAVASCRIPT, REACT, TAILWIND],
-    repositoryUrl: "https://github.com/ArenasAgustin/morse",
-    deployedUrl: "https://morsetranslator.vercel.app/",
-    featured: true,
-    image: morseDecoderImg,
   },
   {
     id: "url_shortener",
