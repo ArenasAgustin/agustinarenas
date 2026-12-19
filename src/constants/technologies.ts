@@ -31,11 +31,12 @@ export const POSTGRESQL = "PostgreSQL" as const;
 
 export const FIREBASE = "Firebase" as const; // Unused — kept for future use
 export const HEROKU = "Heroku" as const; // Unused — kept for future use
-export const VERCEL = "Vercel" as const; // Unused — kept for future use
+export const VERCEL = "Vercel" as const;
 
+export const VITE = "Vite" as const;
 export const FIGMA = "Figma" as const; // Unused — kept for future use
 export const GIT = "Git" as const;
-export const GITHUB = "GitHub" as const; // Unused — kept for future use
+export const GITHUB = "GitHub" as const;
 export const GITLAB = "GitLab" as const; // Unused — kept for future use
 
 export type Technology =
@@ -67,6 +68,7 @@ export type Technology =
   | typeof FIREBASE
   | typeof HEROKU
   | typeof VERCEL
+  | typeof VITE
   | typeof FIGMA
   | typeof GIT
   | typeof GITHUB
