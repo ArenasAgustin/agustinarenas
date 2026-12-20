@@ -75,8 +75,8 @@ const allProjects: Project[] = [
     id: "wave_music",
     name: "Wave Music",
     description: {
-      en: "Collaborative music platform developed with agile teamwork practices, using MongoDB Atlas, Heroku, and Firebase for deployment.",
-      es: "Plataforma musical colaborativa desarrollada con prácticas ágiles de trabajo en equipo, utilizando MongoDB Atlas, Heroku y Firebase para el despliegue.",
+      en: "Online musical instrument store with a shopping cart, PayPal payments, and an admin dashboard, built as a team.",
+      es: "Tienda online de instrumentos musicales con carrito, pagos con PayPal y panel de administración, desarrollada en equipo.",
     },
     technologies: [JAVASCRIPT, CSS, REACT, NODE, MONGODB],
     repositoryUrl: "https://github.com/ArenasAgustin/Repo-para-PG",
