@@ -85,3 +85,42 @@ test("years of experience are derived from the first developer job", async ({ pa
   await page.goto("/es/cv");
   await expect(page.locator(".cv-summary")).toContainText(`más de ${years} años`);
 });
+
+for (const path of ["/offline.html", "/maintenance.html"]) {
+  test(`${path} keeps its styles under the production CSP`, async ({ page }) => {
+    const violations: string[] = [];
+    page.on("console", (message) => {
+      if (/Content Security Policy/i.test(message.text())) violations.push(message.text());
+    });
+    await page.route(`**${path}`, async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        headers: { ...response.headers(), "content-security-policy": csp },
+      });
+    });
+
+    await page.goto(path, { waitUntil: "load" });
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(8, 8, 14)");
+    await expect(page.locator("body")).toHaveCSS("display", "flex");
+    // Anything before the doctype shows up as text and triggers quirks mode.
+    expect(await page.evaluate(() => document.compatMode)).toBe("CSS1Compat");
+    expect(violations).toEqual([]);
+  });
+}
+
+test("the offline page is styled when there is no network", async ({ page, context }) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve));
+    }
+  });
+  await context.setOffline(true);
+
+  await page.goto("/not-visited-yet");
+  await expect(page.getByRole("heading", { name: "You're offline" })).toBeVisible();
+  // Inline styles also render in preview, so check that the external file was cached.
+  expect(await page.evaluate(() => [...document.styleSheets].map((sheet) => !!sheet.href && sheet.cssRules.length > 0))).toEqual([true]);
+});

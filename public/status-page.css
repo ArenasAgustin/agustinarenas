@@ -1,0 +1,93 @@
+/*
+ * Shared styles for offline.html and maintenance.html. They live in a file
+ * because the CSP (style-src 'self') blocks inline styles.
+ * CSS is cached as immutable: after an edit, bump ?v= in both pages and in
+ * sw.js, and bump CACHE_NAME there.
+ * Token values mirror the dark theme in src/styles/global.css.
+ */
+:root {
+  --bg:      #08080e;
+  --surface: #13131f;
+  --accent:  #7c5cbf;
+  --fg:      #e8e6f0;
+  --fg2:     rgba(232,230,240,0.72);
+  --mono:    'JetBrains Mono', monospace;
+  --sans:    'Space Grotesk', system-ui, sans-serif;
+}
+
+@supports (color: oklch(0% 0 0)) {
+  :root { --accent: oklch(65% 0.22 285); }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 30rem;
+}
+
+.status-icon {
+  font-size: 3rem;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+p {
+  font-size: 1rem;
+  color: var(--fg2);
+  line-height: 1.6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.375rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+a:hover,
+a:active { background: var(--surface); }
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  background: var(--surface);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: background-color 0.2s; }
+}
