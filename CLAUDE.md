@@ -23,7 +23,7 @@ Path alias: `@/*` → `src/*`.
 
 ## Architecture
 
-Portfolio built around one main route. `src/components/pages/HomePage.astro` renders all sections in order: Hero → About → Experience → Skills → Projects → Contact. Routes in `src/pages/` are thin wrappers around shared page components in `src/components/pages/` (`HomePage`, `CvPage`, `PrivacyPage`); `src/pages/es/` holds the Spanish wrappers. `src/pages/404.astro` is English-only.
+Portfolio built around one main route. `src/components/pages/HomePage.astro` renders all sections in order: Hero → About → Experience → Projects → Skills → Contact. Routes in `src/pages/` are thin wrappers around shared page components in `src/components/pages/` (`HomePage`, `CvPage`, `PrivacyPage`); `src/pages/es/` holds the Spanish wrappers. `src/pages/404.astro` is English-only.
 
 **i18n**: Astro built-in i18n (`astro.config.mjs`): `en` is the default at `/`, `es` lives under `/es/`. `src/i18n/` holds `config.ts` (locales, `Localized<T>` type, `lang`/`og:locale` maps), `ui.ts` (UI string dictionary; ES is typed against the EN key set, so a missing key fails `astro check`) and `utils.ts` (`getLocale`, `useTranslations`, `localize`, `getLocalizedPath`, `getAlternatePath`). Components read the locale with `getLocale(Astro.currentLocale, Astro.url)`. `Layout.astro` emits `lang`, canonical, `hreflang` alternates (pass `translatable={false}` to skip them) and `og:locale`; `Nav.astro` renders the language switcher.
 

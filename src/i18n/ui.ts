@@ -103,6 +103,9 @@ const en = {
   "contact.headline2": "something",
   "contact.headlineAccent": "great.",
   "contact.emailLabel": "Send email to {email}",
+  "contact.copyEmail": "Copy email address",
+  "contact.emailCopied": "Email copied",
+  "contact.emailCopyFailed": "Could not copy the email",
   "contact.linkedinLabel": "LinkedIn profile (opens in new tab)",
   "contact.githubLabel": "GitHub profile (opens in new tab)",
 
@@ -233,6 +236,9 @@ const es: Record<UIKey, string> = {
   "contact.headline2": "algo",
   "contact.headlineAccent": "increíble.",
   "contact.emailLabel": "Enviar un correo a {email}",
+  "contact.copyEmail": "Copiar la dirección de correo",
+  "contact.emailCopied": "Correo copiado",
+  "contact.emailCopyFailed": "No se pudo copiar el correo",
   "contact.linkedinLabel": "Perfil de LinkedIn (se abre en una pestaña nueva)",
   "contact.githubLabel": "Perfil de GitHub (se abre en una pestaña nueva)",
 

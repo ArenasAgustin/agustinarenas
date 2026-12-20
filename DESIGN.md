@@ -176,6 +176,20 @@ Botones de texto con prefijo `/` que destacan las skills de una categoría. Clic
 | **Skill destacada** (`.is-active`) | `var(--accent)` (modo claro: `var(--accent2)`) |
 | **Skill atenuada** (`.is-dimmed`) | `opacity: 0.3` |
 
+### Sección Activa en la Nav (`[aria-current]`)
+
+El link de la sección en pantalla lleva `aria-current="location"`: `var(--accent)` (modo claro: `var(--accent2)`) y subrayado de `2px`. En el hero no se marca ninguna.
+
+### Botón de Copiar Email (`.copy-email`)
+
+Botón de ícono de `2.75rem` sobre la tarjeta de email, en el lugar de la flecha. Por 2 segundos muestra un tilde en `var(--success)` o una cruz en `var(--error)`, y lo anuncia con `role="status"`.
+
+| Propiedad      | Valor                     |
+|---------------|---------------------------|
+| **Color**     | `var(--fg2)`, Hover: `var(--accent)`, Active: `var(--accent2)` |
+| **Border**    | `transparent`, Hover: `var(--border2)`, Active: `var(--accent2)` |
+| **Border Radius** | `0.5rem`              |
+
 ### Imágenes de Proyectos
 
 Con hover, la imagen aparece en la vista previa flotante (`#proj-preview`). En dispositivos sin hover (`@media (hover: none)`), los proyectos con `inlineImage: true` la muestran dentro de la fila (`.proj-image`): `16 / 9`, ancho máximo `30rem`, borde `var(--border2)`, radio `0.5rem`.

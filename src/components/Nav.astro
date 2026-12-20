@@ -22,6 +22,10 @@ const otherLang = getOtherLocale(lang);
 const switchHref = translatable
   ? getAlternatePath(Astro.url.pathname, otherLang)
   : getLocalizedPath('/', otherLang);
+const home = getLocalizedPath('/', lang);
+const isHome = Astro.url.pathname.replace(/\/?$/, '/') === home;
+// The sections only exist on the home page.
+const sectionBase = isHome ? '' : home;
 ---
 
 <header>
@@ -38,11 +42,11 @@ const switchHref = translatable
     <span></span>
   </button>
   <ul class="nav-links" id="nav-links-list" aria-live="polite">
-    <li><a href="#about-section" aria-label={t("nav.aboutLabel")}>{t("nav.about")}</a></li>
-    <li><a href="#experience-section" aria-label={t("nav.experienceLabel")}>{t("nav.experience")}</a></li>
-    <li><a href="#skills-section" aria-label={t("nav.skillsLabel")}>{t("nav.skills")}</a></li>
-    <li><a href="#projects-section" aria-label={t("nav.projectsLabel")}>{t("nav.projects")}</a></li>
-    <li><a href="#contact-section" aria-label={t("nav.contactLabel")}>{t("nav.contact")}</a></li>
+    <li><a href={`${sectionBase}#about-section`} aria-label={t("nav.aboutLabel")}>{t("nav.about")}</a></li>
+    <li><a href={`${sectionBase}#experience-section`} aria-label={t("nav.experienceLabel")}>{t("nav.experience")}</a></li>
+    <li><a href={`${sectionBase}#projects-section`} aria-label={t("nav.projectsLabel")}>{t("nav.projects")}</a></li>
+    <li><a href={`${sectionBase}#skills-section`} aria-label={t("nav.skillsLabel")}>{t("nav.skills")}</a></li>
+    <li><a href={`${sectionBase}#contact-section`} aria-label={t("nav.contactLabel")}>{t("nav.contact")}</a></li>
     <li>
       <a
         class="lang-switch"
@@ -124,6 +128,13 @@ const switchHref = translatable
   }
   .nav-links a:hover { color: var(--accent); }
   .nav-links a:active { color: var(--accent2); }
+  .nav-links a[aria-current] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5rem;
+  }
+  :global([data-theme="light"]) .nav-links a[aria-current] { color: var(--accent2); }
 
   /* Language switcher: bordered like the theme toggle, text styled like nav links */
   .nav-links .lang-switch {
@@ -227,11 +238,32 @@ const switchHref = translatable
     if (!navbar || !toggle || !navList) return;
     const nav = navbar;
 
+    const sectionLinks = [...navList.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].flatMap((link) => {
+      const section = document.getElementById(link.hash.slice(1));
+      return section ? [{ link, section }] : [];
+    });
+
+    function markCurrentSection() {
+      const line = window.innerHeight * 0.4;
+      const atBottom = window.scrollY > 0
+        && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      // The last section may be too short to reach the line.
+      const current = atBottom
+        ? sectionLinks.at(-1)
+        : sectionLinks.findLast(({ section }) => section.getBoundingClientRect().top <= line);
+      for (const item of sectionLinks) {
+        if (item === current) item.link.setAttribute('aria-current', 'location');
+        else item.link.removeAttribute('aria-current');
+      }
+    }
+
     function onScroll() {
       nav.classList.toggle('scrolled', window.scrollY > 10);
+      markCurrentSection();
     }
     onScroll();
     window.addEventListener('scroll', onScroll, { signal, passive: true });
+    window.addEventListener('resize', markCurrentSection, { signal, passive: true });
 
     const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
 
