@@ -80,7 +80,7 @@ URL: https://brain-games.vercel.app/
 GitHub: https://github.com/ArenasAgustin/brain-games
 
 ### Wave Music
-Collaborative music platform with agile teamwork.
+Online musical instrument store with a shopping cart, PayPal payments, and an admin dashboard, built as a team.
 Tech: JavaScript, CSS, React, Node.js, MongoDB
 GitHub: https://github.com/ArenasAgustin/Repo-para-PG
 
