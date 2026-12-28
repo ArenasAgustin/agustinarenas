@@ -22,6 +22,10 @@ overrides:
   # svgo (via astro) still requires css-what ^7, which has no patched release,
   # so this floor crosses a major. Remove it once svgo depends on ^8.1.0.
   css-what: ^8.1.0 # GHSA-9j36-46c5-8qff, GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942
+  # css-select 6 (via svgo) still requires domutils ^3, which has no patched
+  # release, so this floor crosses a major too. Remove it once svgo depends on
+  # css-select ^7 and the lockfile resolves domutils to 4.1.0 or later.
+  domutils: ^4.1.0 # GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp
   # Scoped to the affected major. Dev-only, via @lhci/cli -> lighthouse.
   ws@8: ^8.23.0 # GHSA-37g9-w4hg-h9qr
   # Compatibility pin, not a security floor: @astrojs/check resolves
