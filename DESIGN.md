@@ -208,8 +208,25 @@ Con hover, la imagen aparece en la vista previa flotante (`#proj-preview`). En d
 |---------------|---------------------------|
 | **Opacity**   | `0` → `1`                 |
 | **Transform** | `translateY(24px)` → `none` |
-| **Transition**| `opacity 0.6s ease, transform 0.6s ease` |
+| **Animation** | `reveal-in 0.6s var(--ease-out)` |
 | **Delay**     | `0.1s`, `0.2s`, `0.3s` (opcional) |
+
+*Nota: `.reveal` usa `animation` y no `transition`, para que el `transition` propio de cada componente no lo sobrescriba.*
+
+### Movimiento
+
+Curva estándar: `--ease-out` = `cubic-bezier(0.23, 1, 0.32, 1)`.
+
+| Elemento | Valor |
+|----------|-------|
+| **Entrada del hero** | `opacity` + `translateY(0.75rem)`, 500ms, stagger de 60ms. Solo en la primera carga |
+| **Menú mobile** | `opacity` + `translateY(-0.5rem)`, 200ms al abrir y 150ms al cerrar |
+| **Cambio de ícono (copiar email)** | `opacity` + `scale(0.9)`, 160ms |
+| **Cambio de ícono (tema)** | `opacity` + `rotate(45deg)`, 200ms |
+| **Presión de botones del hero** | `scale(0.97)`, 160ms |
+| **Inclinación 3D de la foto del hero** | `rotateX` / `rotateY` de hasta `6deg` según el cursor, 300ms. Solo con mouse y sin `prefers-reduced-motion` |
+
+Con `prefers-reduced-motion`, el menú y los íconos conservan solo el fade; las entradas no se animan.
 
 ---
 

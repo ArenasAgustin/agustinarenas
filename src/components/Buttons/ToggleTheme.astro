@@ -29,9 +29,20 @@ const t = useTranslations(getLocale(Astro.currentLocale, Astro.url));
 </button>
 
 <style>
-  #icon-sun,
-  :global([data-theme="light"]) #icon-moon { display: none; }
-  :global([data-theme="light"]) #icon-sun { display: block; }
+  /* The icons share one cell so they can cross-fade. */
+  .theme-toggle svg {
+    grid-area: 1 / 1;
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  }
+  #icon-sun { opacity: 0; transform: rotate(-45deg); }
+  :global([data-theme="light"]) #icon-moon { opacity: 0; transform: rotate(45deg); }
+  :global([data-theme="light"]) #icon-sun { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-toggle svg {
+      transform: none !important;
+      transition: opacity 200ms !important;
+    }
+  }
   .theme-toggle {
     width: 48px;
     height: 48px;
@@ -39,9 +50,8 @@ const t = useTranslations(getLocale(Astro.currentLocale, Astro.url));
     border-radius: 8px;
     background: transparent;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     color: var(--fg2);
     transition: border-color 0.2s, color 0.2s;
   }

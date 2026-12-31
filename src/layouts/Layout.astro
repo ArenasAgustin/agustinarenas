@@ -196,6 +196,8 @@ const baseSchema = {
 
     <script>
       function initLayout() {
+        // Entrance animations only play on the first page load.
+        document.documentElement.dataset.navigated = '';
         const main = document.getElementById('main-content');
         if (main) main.focus();
       }
