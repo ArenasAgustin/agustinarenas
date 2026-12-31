@@ -197,7 +197,13 @@ const sectionBase = isHome ? '' : home;
     .menu-toggle { display: flex; }
 
     .nav-links {
-      display: none;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-0.5rem);
+      transition:
+        opacity 150ms var(--ease-out),
+        transform 150ms var(--ease-out),
+        visibility 0s 150ms;
       position: absolute;
       top: 100%;
       left: 0;
@@ -212,7 +218,13 @@ const sectionBase = isHome ? '' : home;
       align-items: flex-start;
       gap: 12px;
     }
-    .nav-links.open { display: flex; }
+    .nav-links.open {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition-duration: 200ms, 200ms, 0s;
+      transition-delay: 0s;
+    }
     .nav-links li { width: 100%; }
     .nav-links a {
       display: block;
@@ -225,6 +237,13 @@ const sectionBase = isHome ? '' : home;
       width: auto;
       padding: 0 0.75rem;
     }
+  }
+  @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .nav-links {
+      transform: none;
+      transition: opacity 150ms, visibility 0s 150ms !important;
+    }
+    .nav-links.open { transition-delay: 0s !important; }
   }
 </style>
 

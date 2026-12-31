@@ -58,6 +58,36 @@ const t = useTranslations(lang);
   </div>
 </section>
 
+<script>
+  const MAX_TILT = 6;
+
+  function initPhotoTilt(signal: AbortSignal) {
+    const wrapper = document.querySelector<HTMLElement>('.photo-wrapper');
+    const frame = wrapper?.querySelector<HTMLElement>('.photo-frame');
+    if (!wrapper || !frame) return;
+
+    wrapper.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = wrapper.getBoundingClientRect();
+      // -1 to 1 from the center; the badge sticks out of the wrapper, so clamp.
+      const offset = (value: number) => Math.max(-1, Math.min(1, value * 2 - 1));
+      const x = offset((event.clientX - rect.left) / rect.width);
+      const y = offset((event.clientY - rect.top) / rect.height);
+      frame.style.setProperty('--tilt-x', `${(-y * MAX_TILT).toFixed(2)}deg`);
+      frame.style.setProperty('--tilt-y', `${(x * MAX_TILT).toFixed(2)}deg`);
+    }, { signal, passive: true });
+
+    wrapper.addEventListener('pointerleave', () => {
+      frame.style.removeProperty('--tilt-x');
+      frame.style.removeProperty('--tilt-y');
+    }, { signal });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    initPhotoTilt(window.getController('photo-tilt').signal);
+  });
+</script>
+
 <style>
   #hero {
     min-height: 100svh;
@@ -148,7 +178,11 @@ const t = useTranslations(lang);
   }
   @media (prefers-reduced-motion: no-preference) {
     .btn {
-      transition: all 0.2s;
+      transition:
+        transform 160ms var(--ease-out),
+        background-color 0.2s,
+        border-color 0.2s,
+        color 0.2s;
     }
   }
   .btn-primary {
@@ -172,6 +206,7 @@ const t = useTranslations(lang);
     color: var(--accent);
     transform: translateY(-1px);
   }
+  .btn:active { transform: scale(0.97); }
 
   .photo-wrapper {
     position: relative;
@@ -194,12 +229,13 @@ const t = useTranslations(lang);
     display: block;
     filter: grayscale(20%) contrast(1.05);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .photo-frame img {
-      transition: filter 0.4s;
+  /* The script below sets the angles; the still wrapper is the hover target. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .photo-frame {
+      transform: perspective(50rem) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transition: transform 300ms var(--ease-out);
     }
   }
-  .photo-frame:hover img { filter: grayscale(0%) contrast(1); }
   .photo-frame::after {
     content: '';
     position: absolute;
@@ -244,6 +280,28 @@ const t = useTranslations(lang);
     font-size: 18px;
     font-weight: 700;
     margin-bottom: 2px;
+  }
+
+  /* ── ENTRANCE ── first page load only, see Layout.astro */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-navigated])) :is(.hero-label, h1, .hero-subtitle, .hero-ctas, .photo-wrapper, .photo-badge) {
+      animation: hero-in 500ms var(--ease-out) backwards;
+    }
+    /* Fade only: its transform centers it. */
+    :global(html:not([data-navigated])) .hero-bg-text {
+      animation: hero-fade 800ms var(--ease-out) backwards;
+    }
+    /* No delay on the h1: it is an LCP candidate. */
+    :global(html:not([data-navigated])) .hero-subtitle { animation-delay: 60ms; }
+    :global(html:not([data-navigated])) .hero-ctas { animation-delay: 120ms; }
+    :global(html:not([data-navigated])) .photo-wrapper { animation-delay: 60ms; }
+    :global(html:not([data-navigated])) .photo-badge { animation-delay: 240ms; }
+  }
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(0.75rem); }
+  }
+  @keyframes hero-fade {
+    from { opacity: 0; }
   }
 
   @media (max-width: 768px) {

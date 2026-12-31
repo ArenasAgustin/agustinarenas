@@ -87,14 +87,18 @@ for (const project of projects) {
   </div>
   <!-- Floating preview — position: fixed, last child so it doesn't affect layout -->
   <div id="proj-preview" aria-hidden="true" data-preview-alt={t("projects.previewOf")}>
-    <img
-      id="proj-preview-img"
-      alt={t("projects.previewAlt")}
-      aria-hidden="true"
-      width="280"
-      height="170"
-      loading="lazy"
-    />
+    <!-- Two stacked images, so one can fade in over the other -->
+    <div class="preview-media">
+      {[true, false].map((active) => (
+        <img
+          class:list={{ "is-active": active }}
+          alt={t("projects.previewAlt")}
+          aria-hidden="true"
+          width="280"
+          height="170"
+        />
+      ))}
+    </div>
     <div class="preview-label" id="proj-preview-label"></div>
   </div>
 </section>
@@ -127,18 +131,34 @@ for (const project of projects) {
         opacity 0.22s ease,
         transform 0.22s ease;
     }
+    /* The outgoing image stays opaque until the incoming one has covered it. */
     #proj-preview img {
       transition:
-        opacity 0.15s ease,
+        opacity 0s 150ms,
+        filter 0.3s ease;
+    }
+    #proj-preview img.is-active {
+      transition:
+        opacity 150ms var(--ease-out),
         filter 0.3s ease;
     }
   }
+  .preview-media {
+    display: grid;
+    isolation: isolate;
+  }
   #proj-preview img {
+    grid-area: 1 / 1;
+    opacity: 0;
     width: 100%;
     height: 170px;
     object-fit: cover;
     display: block;
     filter: grayscale(20%) contrast(1.05);
+  }
+  #proj-preview img.is-active {
+    opacity: 1;
+    z-index: 1;
   }
   #proj-preview:hover img {
     filter: grayscale(0%) contrast(1);
@@ -319,11 +339,27 @@ for (const project of projects) {
     let closeTimeout: number | null = null;
 
     const preview = document.getElementById("proj-preview");
-    const previewImg = document.getElementById(
-      "proj-preview-img",
-    ) as HTMLImageElement | null;
+    const previewImgs = preview?.querySelectorAll<HTMLImageElement>("img");
     const previewLabel = document.getElementById("proj-preview-label");
-    if (!preview || !previewImg || !previewLabel) return;
+    if (!preview || previewImgs?.length !== 2 || !previewLabel) return;
+    let [activeImg, idleImg] = previewImgs;
+    let currentSrc = "";
+
+    async function showImage(src: string, alt: string) {
+      if (src === currentSrc) return;
+      currentSrc = src;
+      const fade = preview!.classList.contains("visible");
+      const target = fade ? idleImg : activeImg;
+      target.src = src;
+      target.alt = alt;
+      if (!fade) return;
+      // Fade only once the image can be painted; a failed load still swaps.
+      await target.decode().catch(() => {});
+      if (currentSrc !== src || target !== idleImg) return;
+      idleImg.classList.add("is-active");
+      activeImg.classList.remove("is-active");
+      [activeImg, idleImg] = [idleImg, activeImg];
+    }
 
     // Hide preview on scroll (if not hovering)
     window.addEventListener(
@@ -373,9 +409,11 @@ for (const project of projects) {
         }
         isHovering = true;
         if (row.dataset.previewSrc) {
-          previewImg.src = row.dataset.previewSrc;
           const altTemplate = preview.dataset.previewAlt ?? "{name}";
-          previewImg.alt = altTemplate.replace("{name}", row.dataset.previewName ?? "");
+          showImage(
+            row.dataset.previewSrc,
+            altTemplate.replace("{name}", row.dataset.previewName ?? ""),
+          );
           previewLabel.textContent = row.dataset.previewName || "";
           preview.classList.add("visible");
         }

@@ -188,9 +188,8 @@ const t = useTranslations(lang);
     width: 2.75rem;
     height: 2.75rem;
     margin-top: -1.375rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     background: transparent;
     border: 1px solid transparent;
     border-radius: 0.5rem;
@@ -206,11 +205,22 @@ const t = useTranslations(lang);
   .copy-email:active { color: var(--accent2); border-color: var(--accent2); }
   .copy-email[data-state="copied"] { color: var(--success); }
   .copy-email[data-state="failed"] { color: var(--error); }
+  /* The icons share one cell so they can cross-fade. */
+  .copy-email svg {
+    grid-area: 1 / 1;
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
   .icon-copied,
   .icon-failed,
-  .copy-email[data-state] .icon-copy { display: none; }
+  .copy-email[data-state] .icon-copy { opacity: 0; transform: scale(0.9); }
   .copy-email[data-state="copied"] .icon-copied,
-  .copy-email[data-state="failed"] .icon-failed { display: block; }
+  .copy-email[data-state="failed"] .icon-failed { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .copy-email svg {
+      transform: none !important;
+      transition: opacity 160ms !important;
+    }
+  }
 
   @media (max-width: 900px) {
     .contact-inner { grid-template-columns: 2fr 3fr; gap: 2.5rem; }

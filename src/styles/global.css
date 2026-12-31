@@ -19,6 +19,7 @@
   --sans:       'Space Grotesk', sans-serif;
   --error:      #ef4444;
   --success:    #10b981;
+  --ease-out:   cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @supports (color: oklch(0% 0 0)) {
@@ -142,15 +143,16 @@ main:focus:not(:focus-visible) { outline: none; }
 
 /* ── REVEAL ANIMATIONS ── */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .reveal.visible { opacity: 1; transform: none; }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
+  /* An animation, not a transition: a component's own `transition` would override it.
+     No hidden transform either, or a component's transform transition would fight it. */
+  .reveal:not(.visible) { opacity: 0; }
+  .reveal.visible { animation: reveal-in 0.6s var(--ease-out) backwards; }
+  .reveal-delay-1.visible { animation-delay: 0.1s; }
+  .reveal-delay-2.visible { animation-delay: 0.2s; }
+  .reveal-delay-3.visible { animation-delay: 0.3s; }
+}
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(24px); }
 }
 
 /* ── CURSOR ── */
