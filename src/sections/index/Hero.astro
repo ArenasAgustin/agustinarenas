@@ -229,11 +229,6 @@ const t = useTranslations(lang);
     display: block;
     filter: grayscale(20%) contrast(1.05);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .photo-frame img {
-      transition: filter 0.4s;
-    }
-  }
   /* The script below sets the angles; the still wrapper is the hover target. */
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .photo-frame {
@@ -241,7 +236,6 @@ const t = useTranslations(lang);
       transition: transform 300ms var(--ease-out);
     }
   }
-  .photo-frame:hover img { filter: grayscale(0%) contrast(1); }
   .photo-frame::after {
     content: '';
     position: absolute;
