@@ -95,3 +95,22 @@ test("hero photo stays flat with reduced motion", async ({ page }) => {
   await page.locator(".photo-wrapper").hover();
   await expect(page.locator(".photo-frame")).toHaveCSS("transform", "none");
 });
+
+test("project preview cross-fades between rows", async ({ page }) => {
+  await page.goto("/");
+  const rows = page.locator('.project-row:not([data-preview-src=""])');
+  const active = page.locator("#proj-preview img.is-active");
+  const sources = await rows.evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.previewSrc!));
+
+  await rows.nth(0).hover();
+  await expect(page.locator("#proj-preview")).toHaveClass(/visible/);
+  await expect(active).toHaveAttribute("src", sources[0]);
+  const first = (await active.elementHandle())!;
+
+  await rows.nth(1).hover();
+  await expect(active).toHaveAttribute("src", sources[1]);
+  await expect(active).toHaveCSS("opacity", "1");
+  // The old capture keeps its own element, so it stays visible under the new one.
+  expect(await first.getAttribute("src")).toBe(sources[0]);
+  await expect.poll(() => first.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+});

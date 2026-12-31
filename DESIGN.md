@@ -224,6 +224,7 @@ Curva estándar: `--ease-out` = `cubic-bezier(0.23, 1, 0.32, 1)`.
 | **Cambio de ícono (copiar email)** | `opacity` + `scale(0.9)`, 160ms |
 | **Cambio de ícono (tema)** | `opacity` + `rotate(45deg)`, 200ms |
 | **Presión de botones del hero** | `scale(0.97)`, 160ms |
+| **Cambio de imagen en la preview de proyectos** | Fade de `opacity` de la imagen nueva sobre la anterior, 150ms |
 | **Inclinación 3D de la foto del hero** | `rotateX` / `rotateY` de hasta `6deg` según el cursor, 300ms. Solo con mouse y sin `prefers-reduced-motion` |
 
 Con `prefers-reduced-motion`, el menú y los íconos conservan solo el fade; las entradas no se animan.
